@@ -12,3 +12,4 @@ Shawn 的統整 App，說明看 README.md
 - 完成直接推 main，`sync.yml` 會同步到 podcast-collection 部署（Actions 壞了就手動 `python tools/sync.py`）；repo 是公開的，不要放密碼、金鑰或私人資料；推完到 podcast-collection 的 Actions 看 `deploy site` 成功才算上線
 - 〈統整〉〈早上五分鐘〉〈供應鏈分析〉是同一個後台：頂條在 podcast-collection 的 `site/admin/bar.css`、`bar.js`，另外兩格在 `site/admin/index.html`；顏色、字重、卡片三邊要一致，改一邊要看另一邊；求職紀錄只給擁有者看
 - 後台 API 在 podcast-collection 的 `functions/admin/api/[[path]].js`，要新資料就去那邊加
+- 〈求職〉看的是有沒有回覆，不催投遞數（12-24）：分類、天數、每週一個建議都在 `boss/job.js` 即時算，改完跑 `node tools/test_job.js`；沒有資料能證明的話不要寫進建議；示意資料的公司一律用假的（repo 公開）
