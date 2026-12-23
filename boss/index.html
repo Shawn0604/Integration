@@ -334,6 +334,7 @@
   .jf { display:flex; gap:8px 14px; align-items:center; padding:12px 0; border-top:1px solid var(--hair); } .jf .g { flex:1; min-width:0; } .jf b { display:block; font-size:15px; line-height:22px; font-weight:600; overflow-wrap:anywhere; } .jf .jm { white-space:nowrap; font-variant-numeric:tabular-nums; } .jf .g .jm { display:block; white-space:normal; } .jf:last-child { padding-bottom:0; }
   .jbs { display:flex; gap:8px; align-items:center; } .jf { flex-wrap:wrap; } .jbs .pri { background:var(--pri); color:var(--on-pri); } body:not(.w) .jbs { width:100%; } body:not(.w) .jbs > button, body:not(.w) .jbs > a { flex:1; font-size:14px; line-height:20px; padding:9px 10px; border-radius:11px; text-align:center; white-space:nowrap; } body:not(.w) .jbs > .jm { flex:1; }
   .jw { width:100%; } .jw textarea { width:100%; box-sizing:border-box; font:inherit; font-size:15px; line-height:23px; color:var(--ink); background:var(--fill); border:0; border-radius:12px; padding:14px; resize:vertical; } .jw textarea:focus-visible { outline:2px solid var(--ring); outline-offset:1px; } .jw .jbs { margin:10px 0; flex-wrap:wrap; } .jf .jw p { margin:0; white-space:normal; }
+#ask.need::after { content:""; position:absolute; top:2px; right:2px; width:14px; height:14px; border-radius:50%; background:var(--bad-s); border:2px solid #fff; box-sizing:content-box; }
   .jrec .jf > .jm:last-child { min-width:42px; text-align:right; }
   body.w .jx, body.w .jcol { gap:20px; } body.w .jx .jc { padding:20px 24px 22px; } body.w .jx { grid-template-columns:repeat(12,minmax(0,1fr)); margin-top:20px; } body.w .jx > * { grid-column:span 12; }
   body.w .jr { grid-template-columns:96px minmax(0,1fr) auto; gap:16px; } body.w .jcat { display:flex; flex-direction:column; } body.w .jcat .rs { flex:1; display:flex; flex-direction:column; justify-content:space-between; }
@@ -894,6 +895,9 @@ function render() {
   $app.innerHTML = WIDE ? deskPage(r) : r === 'job' ? pageJob() : r === 'en' ? pageEn() : r === 'mo' ? pageMo() : r === 'today' ? pageToday() : pageCmd();
   const tab = ['job', 'en', 'mo'].includes(r) ? r : 'today';
   document.querySelectorAll('body > nav a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
+  // 有事要處理時招財貓亮紅點（12-24）：沒亮就不用自己去問「狀況」
+  const cat = document.getElementById('ask'), need = cmdModel(Date.now()).X.length;
+  if (cat) { cat.classList.toggle('need', need > 0); cat.setAttribute('aria-label', need ? '助手，有 ' + need + ' 件事要你處理' : '助手'); }
   document.querySelectorAll('[data-fb]').forEach(b => b.onclick = () => sendFb(b));
   const cm = document.getElementById('cmore'); if (cm) cm.onclick = () => { CN += 25; render(); };
   const ja = document.getElementById('jall'); if (ja) ja.onclick = () => { JA = !JA; CN = 25; render(); const l = document.getElementById('jlist'); if (l) l.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
