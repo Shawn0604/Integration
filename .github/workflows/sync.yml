@@ -27,6 +27,7 @@ jobs:
       - name: 複製並推上去
         run: |
           rsync -a --delete src/boss/ pc/site/admin/boss/
+          python3 src/tools/stamp.py pc/site/admin/boss  # 小檔加版本號，不會配到瀏覽器存的舊檔
           cd pc
           if git diff --quiet && [ -z "$(git status --porcelain)" ]; then echo "沒有變動"; exit 0; fi
           git config user.name "integration-sync"

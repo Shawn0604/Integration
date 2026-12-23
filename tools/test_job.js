@@ -25,9 +25,10 @@ console.log('求職計算測試通過');
   const send = async ops => { n++; if (!up) return false; ops.forEach(o => { srv[o.t] = srv[o.t].filter(k => k !== o.k); if (o.v) srv[o.t].push(o.k); }); return true; };
   const p = S.make(mem({}), send), d = S.make(mem({}), send);
   p.seed('seen', ['bbbb']); p.merge(srv); await p.flush(); A.deepEqual(srv.seen.sort(), ['aaaa', 'bbbb']); A.ok(p.has('seen', 'aaaa'));  // 第一次：兩邊合起來
-  d.merge(srv); A.ok(d.has('seen', 'bbbb')); await d.set('drop', ['j1', 'j2'], 1); p.merge(srv); A.ok(p.has('drop', 'j2'));
-  await p.set('drop', 'j2', 0); d.merge(srv); A.ok(!d.has('drop', 'j2') && d.has('drop', 'j1'));  // 復原也同步
+  d.merge(srv); A.ok(d.has('seen', 'bbbb')); await d.set('drop', ['j001', 'j002'], 1); p.merge(srv); A.ok(p.has('drop', 'j002'));
+  await p.set('drop', 'j002', 0); d.merge(srv); A.ok(!d.has('drop', 'j002') && d.has('drop', 'j001'));  // 復原也同步
   up = false; await d.set('seen', 'cccc', 1); A.equal(d.waiting(), 1); d.merge({ seen: [], drop: [], ask: [] }); A.ok(d.has('seen', 'cccc')); await d.flush(); up = true; await d.flush(); A.equal(d.waiting(), 0); A.ok(srv.seen.includes('cccc'));  // 斷線不會掉
+  await d.set('drop', '2026|壞的', 1); A.equal(d.waiting(), 0); A.equal(S.make(mem({ boss_state: JSON.stringify({ q: [{ t: 'drop', k: 'a|b', v: 1 }, { t: 'seen', k: 'dddd', v: 1 }] }) }), send).waiting(), 1);  // 壞編號不會卡住
   d.merge(undefined); A.ok(d.has('seen', 'cccc'));  // 舊版後台沒給就不動
   A.match(J.keyOf({ date: '2026-12-01', company: '甲', title: 'x' }), /^j[0-9a-z]{7}$/);
   const l = J.letter({ date: '2026-12-06', company: 'Acme', title: 'IT Technician', channel: 'SEEK' }); A.match(l, /Hi Acme team,\n\nI applied for the IT Technician role on 6 December through SEEK/);

@@ -13,4 +13,4 @@ Shawn 的統整 App，說明看 README.md
 - 〈統整〉〈早上五分鐘〉〈供應鏈分析〉是同一個後台：頂條在 podcast-collection 的 `site/admin/bar.css`、`bar.js`，另外兩格在 `site/admin/index.html`；顏色、字重、卡片三邊要一致，改一邊要看另一邊；求職紀錄只給擁有者看
 - 後台 API 在 podcast-collection 的 `functions/admin/api/[[path]].js`，要新資料就去那邊加
 - 〈求職〉看的是有沒有回覆，不催投遞數（12-24）：分類、天數、每週一個建議都在 `boss/job.js` 即時算，改完跑 `node tools/test_job.js`；沒有資料能證明的話不要寫進建議；示意資料的公司一律用假的（repo 公開）；`boss/job.js` 助手也在用（podcast-collection 的 `lib/admin_assistant.mjs`），不要改名或搬走
-- 自己按過的選擇（勵志讀過、求職放掉、追過了）在 `boss/state.js`：先記在這台裝置再送到 `/admin/api/boss`，存在求職試算表的 Apps Script（只存編號），手機電腦同步；要加新的種類，Apps Script、`boss.js`、`state.js` 三邊都要加
+- 自己按過的選擇（勵志讀過、求職放掉、追過了）在 `boss/state.js`：先記在這台裝置再送到 `/admin/api/boss`，存在求職試算表的 Apps Script（只存編號），手機電腦同步；瀏覽器會存舊檔 4 小時，所以上線時 `tools/stamp.py` 自動替小檔加版本號，新增小檔要加進去；要加新的種類，Apps Script、`boss.js`、`state.js` 三邊都要加
