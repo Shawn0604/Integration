@@ -14,4 +14,5 @@ Shawn 的統整 App，說明看 README.md
 - 後台 API 在 podcast-collection 的 `functions/admin/api/[[path]].js`，要新資料就去那邊加
 - 〈求職〉看的是有沒有回覆，不催投遞數（12-24）：分類、天數、每週一個建議都在 `boss/job.js` 即時算，改完跑 `node tools/test_job.js`；沒有資料能證明的話不要寫進建議；示意資料的公司一律用假的（repo 公開）；`boss/job.js` 助手也在用（podcast-collection 的 `lib/admin_assistant.mjs`），不要改名或搬走
 - 〈三分鐘〉（12-24，目標：一天 3 分鐘知道重點、過幾天還記得）：算法在 `boss/learn.js`，頁面和早晨信（podcast-collection 的 `tool/boss_mail.mjs`、`boss_mail.yml`，墨爾本 06:37 只寄給 Shawn）共用，不要改名或搬走；題目直接用日報寫好的事件和重點，不用 AI 編；一天最多 3 題，不要加量；資料 `learn.json` 由 `learn.yml` 放在 `data` 分支，只能放已經公開的內容；改完跑 `node tools/test_learn.js`；本機預覽先跑 `python tools/learn.py .sync/podcast-collection .sync/learn.json`
+- 〈英文〉（12-24）：今天這段的背景、重點和 5 句說法由 podcast-collection 的 `tool/english_notes.js` 每天整理，每一句都要重聽對過才留，不要為了湊滿 5 句放寬；同一頁播放（`ENP`），播放中背景更新用 `render(1)`，不會打斷影片，新加的自動重畫也要用 `render(1)`；句子存在 `state/english.json` 的 `phrases`，隔天進〈三分鐘〉
 - 自己按過的選擇（勵志讀過、求職放掉、追過了）在 `boss/state.js`：先記在這台裝置再送到 `/admin/api/boss`，存在求職試算表的 Apps Script（只存編號；自己寫的一句話 `note` 例外，存在同一份試算表的〈筆記〉分頁），手機電腦同步；瀏覽器會存舊檔 4 小時，所以上線時 `tools/stamp.py` 自動替小檔加版本號，新增小檔要加進去；要加新的種類，Apps Script、`boss.js`、`state.js` 三邊都要加

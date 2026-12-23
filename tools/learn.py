@@ -36,6 +36,7 @@ for f in sorted(glob.glob(os.path.join(PC, 'knowledge', 'topics', '*.md'))):
     if n.startswith('_'): continue
     t, a = re.search(r'^title:\s*(.+)$', s, re.M), re.search(r'^## 一句話\n+(.+)$', s, re.M)
     if t and a: topics.append({'k': 'k' + fnv(n), 'q': txt(t.group(1)), 'a': txt(re.sub(r'\[S\d+\]', '', a.group(1))), 'u': 'https://github.com/Shawn0604/podcast-collection/blob/main/knowledge/topics/%s.md' % n, 'm': words(t.group(1))})
+eng = rd('state', 'english.json').get('phrases') or []  # 〈英文〉每天留下的說法（tool/english_notes.js，每一句都重聽對過）
 firms = [{'q': txt(v['zh']['h1']), 'a': txt(v['zh']['lead']), 'p': [txt(p) for p in v['zh'].get('tldr') or []], 'u': '/companies/%s/' % k} for k, v in rd('content', 'company_stories.json')['stories'].items()]
 supply = []
 if os.path.exists(OUT):  # 讀不到就沿用上一次的
@@ -45,7 +46,7 @@ try:
     q = urllib.request.Request('https://fiveminute.today/supply/index.json', headers={'User-Agent': 'integration-learn'})
     supply = [{'d': x['slot'], 't': txt(x['title']), 'l': txt(x.get('lead')), 'c': x.get('channel'), 'u': x['url'], 'm': x.get('mins')} for x in json.load(urllib.request.urlopen(q, timeout=20)).get('items') or []]
 except Exception as e: print('供應鏈文章讀不到，沿用上一次的：', e)
-o = {'v': 1, 'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'news': news[::-1][:200], 'terms': terms, 'topics': topics, 'firms': firms, 'supply': supply}
+o = {'v': 1, 'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'news': news[::-1][:200], 'terms': terms, 'topics': topics, 'firms': firms, 'supply': supply, 'eng': eng}
 assert len(news) >= 40 and len(terms) >= 10, '資料太少，可能路徑錯了'
 json.dump(o, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('日報 %d 期、名詞 %d、主題 %d、公司 %d、供應鏈 %d，%d KB' % (len(news), len(terms), len(topics), len(firms), len(supply), os.path.getsize(OUT) // 1024))
