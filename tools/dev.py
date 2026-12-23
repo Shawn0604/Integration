@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""本機預覽老闆 App：python tools/dev.py → http://localhost:8780/admin/boss/
+"""本機預覽統整 App：python tools/dev.py → http://localhost:8780/admin/boss/
 boss/ 直接從這個 repo 讀；/admin/rules.js、/admin/timeline.js 是 podcast-collection 的共用排程，從 GitHub 抓（公開 repo）
 不在 fiveminute.today 上，App 會自動用示意資料"""
 import http.server, os, urllib.request

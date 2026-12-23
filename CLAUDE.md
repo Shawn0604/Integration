@@ -1,6 +1,6 @@
 # Integration
 
-Shawn 的整合 App（老闆 App），說明看 README.md
+Shawn 的統整 App，說明看 README.md
 
 - 回覆、介面文字一律繁體中文（台灣用語），介面文字不要句號
 - 改 `boss/index.html` 後先 `python tools/dev.py` 預覽（http://localhost:8780/admin/boss/），手機 375 和寬視窗 1000、1366、1910（Shawn 的螢幕），淺色深色都要看

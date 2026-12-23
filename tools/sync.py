@@ -14,15 +14,15 @@ def main():
         subprocess.run(['git', 'clone', '-q', '--depth', '50', 'https://github.com/Shawn0604/podcast-collection.git', PC], check=True)
     git('fetch', '-q', 'origin', 'main'); git('reset', '-q', '--hard', 'origin/main')
     if os.path.isdir(DST) and not filecmp.dircmp(SRC, DST).diff_files and set(os.listdir(SRC)) == set(os.listdir(DST)):
-        print('老闆 App：podcast-collection 已經是最新，不用同步'); return
+        print('統整 App：podcast-collection 已經是最新，不用同步'); return
     shutil.rmtree(DST, ignore_errors=True); shutil.copytree(SRC, DST)
     sha = git('rev-parse', '--short', 'HEAD', cwd=ROOT).stdout.strip()
     msg = git('log', '-1', '--format=%s', cwd=ROOT).stdout.strip()
     git('add', '-A', 'site/admin/boss')
-    git('-c', 'core.hooksPath=/dev/null', 'commit', '-q', '-m', '老闆 App：同步自 Integration ' + sha, '-m', msg)
+    git('-c', 'core.hooksPath=/dev/null', 'commit', '-q', '-m', '統整 App：同步自 Integration ' + sha, '-m', msg)
     for _ in range(3):
         if git('-c', 'core.hooksPath=/dev/null', 'push', '-q', 'origin', 'HEAD:main', check=False).returncode == 0:
-            print('老闆 App：已同步到 podcast-collection，部署約 3 分鐘'); return
+            print('統整 App：已同步到 podcast-collection，部署約 3 分鐘'); return
         git('pull', '-q', '--rebase', 'origin', 'main')
-    sys.exit('老闆 App：同步推不上 podcast-collection')
+    sys.exit('統整 App：同步推不上 podcast-collection')
 main()
