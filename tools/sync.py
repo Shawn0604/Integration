@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 """把 boss/ 同步到 podcast-collection 的 site/admin/boss/ 並推上去，那邊的 site.yml 會自動部署到 fiveminute.today/admin/boss/
-平常不用手動跑：.githooks/pre-push 在推 Integration 的 main 時會自動呼叫（git config core.hooksPath .githooks）
-為什麼不用 GitHub Actions：Integration 是私人 repo，帳號的私人 repo Actions 要付費（12-23 跑不起來），公開的 podcast-collection 不受影響
+平常不用跑：推上 main 由 .github/workflows/sync.yml 自動同步，這支是 Actions 出問題時的手動備援
 podcast-collection 的工作副本放在 .sync/podcast-collection（不進 git），用這台電腦的 GitHub 登入推"""
 import os, shutil, subprocess, sys, filecmp
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
