@@ -1,0 +1,36 @@
+# 推上 main 就把 boss/ 同步到 podcast-collection 的 site/admin/boss/，那邊的 site.yml 會自動部署到 fiveminute.today/admin/boss/
+# 需要 secret PC_DEPLOY_KEY：podcast-collection 的寫入 deploy key（私鑰）。用 deploy key 推的 commit 會觸發那邊的部署（GITHUB_TOKEN 推的不會）
+name: sync boss app
+
+on:
+  push:
+    branches: [main]
+    paths: [boss/**, .github/workflows/sync.yml]
+  workflow_dispatch:
+
+concurrency:
+  group: sync-boss
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: src }
+      - uses: actions/checkout@v4
+        with:
+          repository: Shawn0604/podcast-collection
+          ssh-key: ${{ secrets.PC_DEPLOY_KEY }}
+          path: pc
+      - name: 複製並推上去
+        run: |
+          rsync -a --delete src/boss/ pc/site/admin/boss/
+          cd pc
+          if git diff --quiet && [ -z "$(git status --porcelain)" ]; then echo "沒有變動"; exit 0; fi
+          git config user.name "integration-sync"
+          git config user.email "integration-sync@users.noreply.github.com"
+          git add site/admin/boss
+          git commit -m "老闆 App：同步自 Integration ${GITHUB_SHA::7}" -m "${{ github.event.head_commit.message }}"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          exit 1

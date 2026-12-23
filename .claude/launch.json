@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "boss", "runtimeExecutable": "python", "runtimeArgs": ["tools/dev.py"], "port": 8780, "url": "http://localhost:8780" }
+  ]
+}
