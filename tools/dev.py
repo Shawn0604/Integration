@@ -31,6 +31,9 @@ class H(http.server.SimpleHTTPRequestHandler):
         if '..' in path: return self.send(b'not found', 'text/plain', 404)
         if path.startswith('/admin/api/') and os.path.isdir(PC):
             return self.send(json.dumps(dict({'ok': True}, **api().get(path[11:].split('/')[0], {})), ensure_ascii=False).encode(), TYPE['.json'])
+        if re.fullmatch(r'/supply/\d{4}-\d\d-\d\d(\.jpg|/)', path):  # 供應鏈文章的封面和全文：拿正式站的
+            if path not in CACHE: CACHE[path] = urllib.request.urlopen(urllib.request.Request('https://fiveminute.today' + path, headers={'User-Agent': 'Mozilla/5.0'}), timeout=20).read()
+            return self.send(CACHE[path], 'image/jpeg' if path.endswith('.jpg') else TYPE['.html'])
         name = path + ('index.html' if path.endswith('/') else '')
         f = os.path.join(ROOT, 'boss', name[len('/admin/boss/'):]) if name.startswith('/admin/boss/') else os.path.join(PC, 'site', name.lstrip('/'))
         ctype = TYPE.get(os.path.splitext(f)[1], 'application/octet-stream')
@@ -39,6 +42,12 @@ class H(http.server.SimpleHTTPRequestHandler):
             if path not in CACHE: CACHE[path] = urllib.request.urlopen(RAW + path, timeout=20).read()
             return self.send(CACHE[path], ctype)
         self.send(b'not found', 'text/plain', 404)
+
+    def do_POST(self):
+        self.rfile.read(int(self.headers.get('Content-Length') or 0))
+        if self.path == '/admin/api/assistant':  # 助手：電腦上預覽只回示意的答案
+            return self.send(json.dumps({'ok': True, 'text': '示意回答：今天的內容都發出去了\n・供應鏈分析還差 3 篇\n・求職還差 10 封，建議先做這個', 'used': ['今天的進度', '求職'], 'buttons': [], 'claude': ''}, ensure_ascii=False).encode(), TYPE['.json'])
+        self.send(b'{"ok":false,"msg":"preview"}', TYPE['.json'])
 
 port = int(os.environ.get('PORT', 8780))
 print('http://localhost:%d/admin/' % port)
