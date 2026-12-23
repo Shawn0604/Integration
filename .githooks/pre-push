@@ -1,0 +1,8 @@
+#!/bin/sh
+# 推 main 的時候順便把 boss/ 同步到 podcast-collection（tools/sync.py）
+while read local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    python tools/sync.py || exit 1
+  fi
+done
+exit 0
