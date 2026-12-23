@@ -6,7 +6,7 @@ const L = { news, terms: [{ k: 'gaaaaaaa', q: 'CPI', a: '物價', en: 'prices', 
 const mo = [{ id: '7000000000111111', t: '先記錄再輸出', p: ['一', '二'] }, { id: '7000000000222222', t: '沒讀過的', p: ['三'] }];
 const st = { card: {}, note: {}, seen: { 111111: 1 }, day: {} };
 // 英文說法：隔天才考，中文考英文，也搜得到
-{ const E = Object.assign({}, L, { eng: [{ k: 'eabcdefg', en: 'pull the plug', q: 'nobody wanted to pull the plug', t: 100, zh: '喊停', ex: 'We pulled the plug', exzh: '', id: 'vid', ch: 'Show', d: T }] });
+{ const E = Object.assign({}, L, { eng: [{ k: 'eabcdefg', en: 'pull the plug', t: 100, zh: '喊停', ex: 'We pulled the plug', exzh: '我們喊停了', id: 'vid', ch: 'Show', d: T }] });
   A.ok(!F.quiz(E, [], {}, T).list.some(c => c.kind === '英文')); const c = F.quiz(E, [], {}, F.dayStr(t + 1)).list[1]; A.equal(c.q, '喊停'); A.equal(c.a[0], 'pull the plug'); A.match(c.u, /t=97s/); A.ok(F.find('the plug', E, [], {}, []).some(g => g.g === '英文')); }
 // 第一天：沒有卡片也有 3 題，不考昨天今天的新聞，讀過的勵志會考、沒讀過的不會
 let q = F.quiz(L, mo, st, T); A.equal(q.list.length, 3); A.ok(q.list.every(c => !c.d || F.dayNo(c.d) <= t - 2)); A.equal(q.list.filter(c => c.kind === '勵志')[0].q, '先記錄再輸出'); A.equal(new Set(q.list.map(c => c.d)).size, 3);
