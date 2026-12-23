@@ -1,0 +1,38 @@
+# 〈三分鐘〉和搜尋的資料：每天幾次把 podcast-collection 已經公開的內容整理成 learn.json，放在這個 repo 的 data 分支（只留最新一份，不累積）
+# 頁面和早晨信直接讀 https://raw.githubusercontent.com/Shawn0604/Integration/data/learn.json，不用重新部署網站
+name: learn data
+
+on:
+  schedule:
+    - cron: '43 0,2,6,18 * * *'  # 墨爾本 11:43（日報上線後）、13:43、17:43、05:43（早晨信之前）；夏令時間
+  push:
+    branches: [main]
+    paths: [tools/learn.py, .github/workflows/learn.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: learn
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: Shawn0604/podcast-collection, path: pc }
+      - name: 整理並放到 data 分支
+        run: |
+          mkdir -p out && curl -sf https://raw.githubusercontent.com/${{ github.repository }}/data/learn.json -o out/learn.json || true
+          python3 tools/learn.py pc out/learn.json
+          cd out
+          git init -q -b data
+          git config user.name "integration-learn"
+          git config user.email "integration-learn@users.noreply.github.com"
+          git add learn.json
+          git commit -q -m "三分鐘的資料"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
