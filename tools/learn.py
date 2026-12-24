@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """〈三分鐘〉和搜尋用的資料（12-24）：python tools/learn.py <podcast-collection 資料夾> <輸出 learn.json>
 來源都是已經公開的內容：每期日報的重點（中文、亞洲英文版）、名詞解釋、主題研究、公司故事、供應鏈文章
-learn.yml 每天自動跑，放在這個 repo 的 data 分支，頁面直接讀，不用重新部署網站。題目不用 AI 編，直接用日報寫好的「事件」和「重點」"""
+learn.yml 每天自動跑，放在這個 repo 的 data 分支，頁面直接讀，不用重新部署網站。這裡只整理，不出題；要考的只有英文（eng）"""
 import datetime, glob, json, os, re, sys, urllib.request
 PC, OUT = sys.argv[1], sys.argv[2]
 rd = lambda *p: json.load(open(os.path.join(PC, *p), encoding='utf-8'))
@@ -39,12 +39,15 @@ for f in sorted(glob.glob(os.path.join(PC, 'knowledge', 'topics', '*.md'))):
 eng = rd('state', 'english.json').get('phrases') or []  # 〈英文〉每天留下的說法（tool/english_notes.js，每一句都重聽對過）
 firms = [{'q': txt(v['zh']['h1']), 'a': txt(v['zh']['lead']), 'p': [txt(p) for p in v['zh'].get('tldr') or []], 'u': '/companies/%s/' % k} for k, v in rd('content', 'company_stories.json')['stories'].items()]
 supply = []
+def heads(i):  # 文章裡的小標（◆）就是這篇的重點，整理文章時就寫好了，不用再叫 AI
+    f = [x for x in glob.glob(os.path.join(PC, 'notes', 'watch', '*.md')) if x.endswith('-' + i + '.md')]
+    return [txt(x) for x in re.findall(r'^◆\s*(.+)$', open(f[0], encoding='utf-8').read(), re.M) if '市場觀察' not in x][:4] if f else []
 if os.path.exists(OUT):  # 讀不到就沿用上一次的
     try: supply = json.load(open(OUT, encoding='utf-8')).get('supply') or []
     except ValueError: pass
 try:
     q = urllib.request.Request('https://fiveminute.today/supply/index.json', headers={'User-Agent': 'integration-learn'})
-    supply = [{'d': x['slot'], 't': txt(x['title']), 'l': txt(x.get('lead')), 'c': x.get('channel'), 'u': x['url'], 'm': x.get('mins')} for x in json.load(urllib.request.urlopen(q, timeout=20)).get('items') or []]
+    supply = [{'d': x['slot'], 't': txt(x['title']), 'l': txt(x.get('lead')), 'c': x.get('channel'), 'u': x['url'], 'm': x.get('mins'), 'p': heads(x['id'])} for x in json.load(urllib.request.urlopen(q, timeout=20)).get('items') or []]
 except Exception as e: print('供應鏈文章讀不到，沿用上一次的：', e)
 o = {'v': 1, 'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'news': news[::-1][:200], 'terms': terms, 'topics': topics, 'firms': firms, 'supply': supply, 'eng': eng}
 assert len(news) >= 40 and len(terms) >= 10, '資料太少，可能路徑錯了'
