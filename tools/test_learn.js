@@ -1,4 +1,4 @@
-// 〈三分鐘〉和搜尋的測試：node tools/test_learn.js
+// 〈今日重點〉和搜尋的測試：node tools/test_learn.js
 const A = require('assert'), F = require('../boss/learn.js'), S = require('../boss/state.js'), T = '2026-12-24', t = F.dayNo(T);
 A.equal(F.dayStr(t), T); A.equal(F.dayStr(F.dayNo('2027-03-01') - 1), '2027-02-28');
 const news = Array.from({ length: 14 }, (_, i) => { const d = F.dayStr(t - 1 - i); return { d, s: '標題' + i, h: '頭條' + i, t: ['甲' + i + ' CPI', '乙' + i], e: ['事件甲' + i, '事件乙' + i], en: { h: 'Head', t: ['English fact ' + i] } }; });
@@ -42,5 +42,5 @@ A.equal(F.quiz(null, {}, T).list.length, 0); A.equal(F.concept(null, {}, T), nul
   c.merge(srv); A.equal(c.get('card', 'n202612220'), '1.20815.20812'); A.equal(c.get('note', 'w123').x, '試試看'); A.ok(c.has('day', '20261224'));
   p.merge({ seen: [], drop: [], ask: [] }); A.ok(p.get('note', 'w123'));  // 舊版後台沒給的種類不會被清掉
   await c.set('note', 'w123', 0); A.ok(!srv.note.w123); await c.set('card', 'n202612220', '壞的'); A.equal(c.waiting(), 0); A.equal(srv.card.n202612220, '1.20815.20812');
-  console.log('三分鐘測試通過');
+  console.log('今日重點測試通過');
 })();

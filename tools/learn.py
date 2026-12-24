@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""〈三分鐘〉和搜尋用的資料（12-24）：python tools/learn.py <podcast-collection 資料夾> <輸出 learn.json>
+"""〈今日重點〉和搜尋用的資料（12-24）：python tools/learn.py <podcast-collection 資料夾> <輸出 learn.json>
 來源都是已經公開的內容：每期日報的重點（中文、亞洲英文版）、名詞解釋、主題研究、公司故事、供應鏈文章
 learn.yml 每天自動跑，放在這個 repo 的 data 分支，頁面直接讀，不用重新部署網站。這裡只整理，不出題；要考的只有英文（eng）"""
 import datetime, glob, json, os, re, sys, urllib.request
@@ -36,7 +36,7 @@ for f in sorted(glob.glob(os.path.join(PC, 'knowledge', 'topics', '*.md'))):
     if n.startswith('_'): continue
     t, a = re.search(r'^title:\s*(.+)$', s, re.M), re.search(r'^## 一句話\n+(.+)$', s, re.M)
     if t and a: topics.append({'k': 'k' + fnv(n), 'q': txt(t.group(1)), 'a': txt(re.sub(r'\[S\d+\]', '', a.group(1))), 'u': 'https://github.com/Shawn0604/podcast-collection/blob/main/knowledge/topics/%s.md' % n, 'm': words(t.group(1))})
-eng = rd('state', 'english.json').get('phrases') or []  # 〈英文〉每天留下的說法（tool/english_notes.js，每一句都重聽對過）
+eng = rd('state', 'english.json').get('phrases') or []  # 〈英文聽力〉每天留下的說法（tool/english_notes.js，每一句都重聽對過）
 firms = [{'q': txt(v['zh']['h1']), 'a': txt(v['zh']['lead']), 'p': [txt(p) for p in v['zh'].get('tldr') or []], 'u': '/companies/%s/' % k} for k, v in rd('content', 'company_stories.json')['stories'].items()]
 try: MUST = rd('data', 'must_know.json')['items']  # 不得不知道（podcast-collection 的 tool/must_know.js，人名和數字都對過原文）
 except (OSError, ValueError, KeyError): MUST = {}

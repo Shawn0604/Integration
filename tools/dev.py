@@ -36,7 +36,7 @@ class H(http.server.SimpleHTTPRequestHandler):
             return self.send(CACHE[path], 'image/jpeg' if path.endswith('.jpg') else TYPE['.html'])
         name = path + ('index.html' if path.endswith('/') else '')
         f = os.path.join(ROOT, 'boss', name[len('/admin/boss/'):]) if name.startswith('/admin/boss/') else os.path.join(PC, 'site', name.lstrip('/'))
-        if name == '/admin/boss/learn.json': f = os.path.join(ROOT, '.sync', 'learn.json')  # 三分鐘的資料：python tools/learn.py .sync/podcast-collection .sync/learn.json
+        if name == '/admin/boss/learn.json': f = os.path.join(ROOT, '.sync', 'learn.json')  # 今日重點的資料：python tools/learn.py .sync/podcast-collection .sync/learn.json
         ctype = TYPE.get(os.path.splitext(f)[1], 'application/octet-stream')
         if os.path.isfile(f): return self.send(open(f, 'rb').read(), ctype)
         if re.fullmatch(r'/admin/(rules|timeline|bar)\.(js|css)', path):
