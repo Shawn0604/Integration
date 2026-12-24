@@ -18,8 +18,9 @@ A.equal(J.jobModel({ rows: [] }, T).title, '還沒有投遞紀錄'); A.equal(J.j
 A.ok(J.holiday('2026-12-24') && J.holiday('2027-01-04') && !J.holiday('2027-01-05') && !J.holiday('2026-12-10'));
 m = J.jobModel({ rows: [r('2026-11-20', 'IT Technician'), r('2026-11-20', 'IT Technician', '面試', '', 'B'), r('2026-12-15', 'IT Technician', '', '', '（信中沒寫公司）')] }, T); A.equal(m.auto.length, 1); A.equal(m.rep.length, 1); A.equal(m.wait.length, 1);  // 過 30 天自動收起，有回覆的不收
 A.equal(m.total, m.wait.length + m.rej.length + m.rep.length + m.gone.length + m.auto.length);
-const run = (h, d, rows) => (J.picks(rows || [], d || T, h) || {}).st;  // 12/24 是週四
-A.deepEqual([run(8), run(9), run(23)], ['wait', 'going', 'going']); A.equal(run(12, T, [r(T, 'x')]), 'ok'); A.equal(J.picks([], '2026-12-26', 12), null); A.equal(J.picks([], '2026-12-27', 12), null); A.equal(J.picks([r('2026-12-26', 'x')], '2026-12-26', 12).n, 1);
+const run = (d, h, rows) => (J.weekly(rows || [], d, h) || {}).st, SAT = '2026-12-26';  // 12/26 是週六
+A.deepEqual([run(SAT, 9), run(SAT, 15), run(SAT, 23), run('2026-12-27', 9), run('2026-12-28', 9), run('2026-12-29', 9), run(T, 12)], ['wait', 'going', 'going', 'miss', 'miss', undefined, undefined]);
+A.equal(run(SAT, 20, [r(SAT, 'x')]), 'ok'); A.equal(run('2026-12-28', 9, [r(SAT, 'x')]), undefined); A.equal(run('2026-12-28', 9, [r('2026-12-25', 'x')]), 'miss'); A.equal(run('2026-12-27', 9, [r('2026-12-27', 'x')]), 'ok'); A.equal(run(T, 12, [r(T, 'x')]), 'ok');
 const all = JSON.stringify([m, J.jobModel({ rows: many(6, 'Business Analyst') }, T)]); A.ok(!all.includes('。'));
 console.log('求職計算測試通過');
 // 同步（boss/state.js）
