@@ -19,7 +19,7 @@ A.ok(J.holiday('2026-12-24') && J.holiday('2027-01-04') && !J.holiday('2027-01-0
 m = J.jobModel({ rows: [r('2026-11-20', 'IT Technician'), r('2026-11-20', 'IT Technician', '面試', '', 'B'), r('2026-12-15', 'IT Technician', '', '', '（信中沒寫公司）')] }, T); A.equal(m.auto.length, 1); A.equal(m.rep.length, 1); A.equal(m.wait.length, 1);  // 過 30 天自動收起，有回覆的不收
 A.equal(m.total, m.wait.length + m.rej.length + m.rep.length + m.gone.length + m.auto.length);
 const run = (h, d, rows) => (J.autoRun(rows || [], d || T, h) || {}).st;  // 12/24 是週四
-A.deepEqual([run(9), run(10.5), run(12), run(23)], ['wait', 'going', 'miss', 'miss']); A.equal(run(12, T, [r(T, 'x')]), 'ok'); A.equal(J.autoRun([], '2026-12-27', 12), null); A.equal(run(19, '2026-12-26'), 'wait'); A.equal(run(22, '2026-12-26'), 'miss');
+A.deepEqual([run(9), run(10.5), run(19.5), run(20)], ['wait', 'going', 'going', 'miss']); A.equal(run(12, T, [r(T, 'x')]), 'ok'); A.equal(J.autoRun([], '2026-12-27', 12), null); A.equal(run(19, '2026-12-26'), 'wait'); A.equal(run(22, '2026-12-26'), 'going'); A.equal(run(23, '2026-12-26'), 'miss');
 const all = JSON.stringify([m, J.jobModel({ rows: many(6, 'Business Analyst') }, T)]); A.ok(!all.includes('。'));
 console.log('求職計算測試通過');
 // 同步（boss/state.js）
