@@ -39,7 +39,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         if name == '/admin/boss/learn.json': f = os.path.join(ROOT, '.sync', 'learn.json')  # 今日重點的資料：python tools/learn.py .sync/podcast-collection .sync/learn.json
         ctype = TYPE.get(os.path.splitext(f)[1], 'application/octet-stream')
         if os.path.isfile(f): return self.send(open(f, 'rb').read(), ctype)
-        if re.fullmatch(r'/admin/(rules|timeline|bar)\.(js|css)', path):
+        if re.fullmatch(r'/admin/(rules|timeline|bar|find)\.(js|css)', path):
             if path not in CACHE: CACHE[path] = urllib.request.urlopen(RAW + path, timeout=20).read()
             return self.send(CACHE[path], ctype)
         self.send(b'not found', 'text/plain', 404)
