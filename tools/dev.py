@@ -45,9 +45,9 @@ class H(http.server.SimpleHTTPRequestHandler):
         self.send(b'not found', 'text/plain', 404)
 
     def do_POST(self):
-        self.rfile.read(int(self.headers.get('Content-Length') or 0))
+        body = self.rfile.read(int(self.headers.get('Content-Length') or 0)).decode('utf-8', 'ignore')
         if self.path == '/admin/api/assistant':  # 助手：電腦上預覽只回示意的答案
-            return self.send(json.dumps({'ok': True, 'text': '示意回答：今天的內容都發出去了\n・供應鏈分析還差 3 篇\n・求職還差 10 封，建議先做這個', 'used': ['今天的進度', '求職'], 'buttons': [], 'claude': ''}, ensure_ascii=False).encode(), TYPE['.json'])
+            return self.send(json.dumps({'ok': True, 'text': '示意回答：今天的內容都發出去了\n・供應鏈分析還差 3 篇\n・求職還差 10 封，建議先做這個', 'used': ['今天的進度', '求職'], 'next': [q for q in ['下一支影片幾點發', '昨天的成績怎麼樣', '這週哪條線落後，先做哪個', '這週數據和上週比怎麼樣'] if q not in body][:3], 'go': [{'t': '今天的流程', 'u': '/admin/#today'}], 'buttons': [], 'claude': ''}, ensure_ascii=False).encode(), TYPE['.json'])
         self.send(b'{"ok":false,"msg":"preview"}', TYPE['.json'])
 
 port = int(os.environ.get('PORT', 8780))
