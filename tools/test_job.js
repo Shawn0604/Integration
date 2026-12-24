@@ -9,13 +9,17 @@ A.ok(J.part('IT Support (Casual)') && J.part('X Part-Time') && J.part('Y (0.6FTE
 const r = (date, title, status, result, company = 'A') => ({ date, title, status: status || '已投遞', result: result || '', company, channel: 'SEEK' });
 const many = (n, title, date = '2026-12-20', st) => Array.from({ length: n }, (_, i) => r(date, title, st, st ? '2026-12-22' : '', 'C' + i));
 let m = J.jobModel({ rows: many(6, 'Business Analyst', '2026-12-20', '未錄取').concat(many(4, 'IT Technician'), [r('2026-12-01', 'IT Technician'), r('2026-11-08', 'IT Technician', '', '', '（信中沒寫公司）')]) }, T);
-A.equal(m.title, '投了 12 封，還沒有人找你面試'); A.match(m.sub, /都在 2 天內到，超過 2 天沒消息/); A.deepEqual(m.ages, [4, 0, 2]); A.equal(m.stale.length, 1); A.equal(m.lost.length, 1); A.equal(m.advice.key, 'focus'); A.equal(m.week, 10);
+A.equal(m.title, '投了 12 封，還沒有人找你面試'); A.match(m.sub, /都在 2 天內到，超過 2 天沒消息/); A.deepEqual(m.ages, [4, 0, 1]); A.equal(m.stale.length, 1); A.equal(m.auto.length, 1); A.equal(m.wait.length, 5); A.equal(m.advice.key, 'focus'); A.equal(m.week, 10);
 A.equal(J.jobModel({ rows: m.rows }, T, { [J.keyOf(m.stale[0])]: 1 }).stale.length, 0);  // 放掉的不再列
 m = J.jobModel({ rows: many(12, 'IT Technician') }, T); A.equal(m.advice.key, 'resume'); A.equal(m.sub, '12 封還在等，0 封沒錄取');
 m = J.jobModel({ rows: many(12, 'IT Technician').concat(r('2026-12-21', 'IT Technician', '面試', '', 'Z')) }, T); A.equal(m.advice.key, 'reply'); A.match(m.title, /有 1 家回覆你/);
 m = J.jobModel({ rows: many(12, 'IT Technician').concat(r('2026-12-01', 'IT Technician', '面試', '', 'Z')) }, T); A.equal(m.advice.key, 'more');
 A.equal(J.jobModel({ rows: [] }, T).title, '還沒有投遞紀錄'); A.equal(J.jobModel({ total: 3 }, T), null); A.equal(J.jobModel({ rows: many(2, 'x') }, T).advice.key, 'start');
 A.ok(J.holiday('2026-12-24') && J.holiday('2027-01-04') && !J.holiday('2027-01-05') && !J.holiday('2026-12-10'));
+m = J.jobModel({ rows: [r('2026-11-20', 'IT Technician'), r('2026-11-20', 'IT Technician', '面試', '', 'B'), r('2026-12-15', 'IT Technician', '', '', '（信中沒寫公司）')] }, T); A.equal(m.auto.length, 1); A.equal(m.rep.length, 1); A.equal(m.wait.length, 1);  // 過 30 天自動收起，有回覆的不收
+A.equal(m.total, m.wait.length + m.rej.length + m.rep.length + m.gone.length + m.auto.length);
+const run = (h, d, rows) => (J.autoRun(rows || [], d || T, h) || {}).st;  // 12/24 是週四
+A.deepEqual([run(9), run(10.5), run(12), run(23)], ['wait', 'going', 'miss', 'miss']); A.equal(run(12, T, [r(T, 'x')]), 'ok'); A.equal(J.autoRun([], '2026-12-27', 12), null); A.equal(run(19, '2026-12-26'), 'wait'); A.equal(run(22, '2026-12-26'), 'miss');
 const all = JSON.stringify([m, J.jobModel({ rows: many(6, 'Business Analyst') }, T)]); A.ok(!all.includes('。'));
 console.log('求職計算測試通過');
 // 同步（boss/state.js）

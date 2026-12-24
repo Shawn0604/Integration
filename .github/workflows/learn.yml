@@ -4,7 +4,7 @@ name: learn data
 
 on:
   schedule:
-    - cron: '43 0,2,6,18 * * *'  # 墨爾本 11:43（日報上線後）、13:43、17:43、05:43（早晨信之前）；夏令時間
+    - cron: '43 0,2,6,13 * * *'  # 墨爾本 11:43（日報上線後）、13:43、17:43、00:43（早晨信之前；半夜的排程常晚 4 小時以上，所以提早）；夏令時間
   push:
     branches: [main]
     paths: [tools/learn.py, .github/workflows/learn.yml]
