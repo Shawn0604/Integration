@@ -40,7 +40,6 @@ eng = rd('state', 'english.json').get('phrases') or []  # 〈英文聽力〉每�
 firms = [{'q': txt(v['zh']['h1']), 'a': txt(v['zh']['lead']), 'p': [txt(p) for p in v['zh'].get('tldr') or []], 'u': '/companies/%s/' % k} for k, v in rd('content', 'company_stories.json')['stories'].items()]
 try: MUST = rd('data', 'must_know.json')['items']  # 不得不知道（podcast-collection 的 tool/must_know.js，人名和數字都對過原文）
 except (OSError, ValueError, KeyError): MUST = {}
-must = {x['id']: MUST[x['id']] for x in rd('data', 'english', 'listen.json')['talks'] if x['id'] in MUST}  # 整份片單都放：換片的排程常比這裡晚，只放今天那支會對不上
 supply = []
 def heads(i):  # 文章裡的小標（◆）就是這篇的重點，整理文章時就寫好了，不用再叫 AI
     f = [x for x in glob.glob(os.path.join(PC, 'notes', 'watch', '*.md')) if x.endswith('-' + i + '.md')]
@@ -52,7 +51,7 @@ try:
     q = urllib.request.Request('https://fiveminute.today/supply/index.json', headers={'User-Agent': 'integration-learn'})
     supply = [{'d': x['slot'], 't': txt(x['title']), 'l': txt(x.get('lead')), 'c': x.get('channel'), 'u': x['url'], 'm': x.get('mins'), 'p': heads(x['id']), 'k': MUST.get(x['id'])} for x in json.load(urllib.request.urlopen(q, timeout=20)).get('items') or []]
 except Exception as e: print('供應鏈文章讀不到，沿用上一次的：', e)
-o = {'v': 1, 'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'news': news[::-1][:200], 'terms': terms, 'topics': topics, 'firms': firms, 'supply': supply, 'eng': eng, 'must': must}
+o = {'v': 1, 'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'news': news[::-1][:200], 'terms': terms, 'topics': topics, 'firms': firms, 'supply': supply, 'eng': eng}
 assert len(news) >= 40 and len(terms) >= 10, '資料太少，可能路徑錯了'
 json.dump(o, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('日報 %d 期、名詞 %d、主題 %d、公司 %d、供應鏈 %d，%d KB' % (len(news), len(terms), len(topics), len(firms), len(supply), os.path.getsize(OUT) // 1024))

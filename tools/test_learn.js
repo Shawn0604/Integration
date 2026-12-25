@@ -21,6 +21,14 @@ A.ok(!F.options(E.eng[0], [E.eng[0], Object.assign({}, E.eng[1], { t: 108 }), E.
 { const P = eng(6, T, 'z').concat(E.eng), at = P.map(x => F.options(x, P).indexOf(x.en)); A.ok(new Set(at).size > 1); }  // 正解不會都在同一個位置
 // 今天那支的成績，近 7 天加起來；不會被當成要複習的句子
 { const s = { card: { [F.vkey(T)]: F.heard(2, 3, T), [F.vkey('2026-12-22')]: F.heard(3, 3, '2026-12-22'), [F.vkey('2026-12-10')]: F.heard(0, 3, '2026-12-10') } }; A.match(s.card.v20261224, /^\d\.\d{5}\.\d{5}$/); const e = F.ear(s, T); A.deepEqual([e.now.n, e.now.all, e.n, e.all, e.days], [2, 3, 5, 6, 3]); A.equal(F.ear(s, next).now, null); A.equal(F.quiz(E, s, next).done, 0); A.equal(F.ear({}, T).all, 0); }
+// 漸進：連 5 天八成以上才加長，今天答完不會馬上變；太難退一級；改成 1 分鐘以前的不算
+{ const D = i => F.dayStr(F.dayNo('2026-12-26') + i), mk = a => ({ card: Object.fromEntries(a.map(([n, m], i) => [F.vkey(D(i)), F.heard(n, m, D(i))])) }), g = [3, 3], b = [1, 3];
+  A.equal(F.level({}, D(0)).len, 60); A.equal(F.level(mk([g, g, g, g]), D(4)).len, 60); A.equal(F.level(mk([g, g, g, g]), D(4)).left, 1); A.equal(F.level(mk([g, g, g, g, g]), D(4)).len, 60);
+  let v = F.level(mk([g, g, g, g, g]), D(5)); A.deepEqual([v.len, v.dir, v.next, v.left], [90, 1, 120, 5]); A.equal(F.level(mk([b, b, g, g, g, g, g]), D(7)).len, 90); A.equal(F.level(mk([b, g, b, g, g]), D(5)).len, 60);
+  v = F.level(mk([g, g, g, g, g, [1, 4], [1, 4], [2, 4]]), D(8)); A.deepEqual([v.len, v.dir], [60, -1]); A.equal(F.level(mk(Array(40).fill(g)), D(40)).len, 180); A.equal(F.level(mk(Array(40).fill(g)), D(40)).next, 0);
+  A.equal(F.level({ card: { v20261224: F.heard(3, 3, '2026-12-24') } }, D(0)).n, 0);
+  const o = { s: 10, e: [70, 100], q: [20, 40, 60, 90].map(t => ({ t })) }; A.deepEqual([F.cut(o, {}, D(0)).e, F.cut(o, {}, D(0)).q.length], [70, 3]); A.deepEqual([F.cut(o, mk([g, g, g, g, g]), D(5)).e, F.cut(o, mk(Array(20).fill(g)), D(20)).q.length], [100, 4]);
+  A.deepEqual([48, 62, 87, 119, 135, 177].map(F.mins), ['1 分鐘', '1 分鐘', '1 分半', '2 分鐘', '2 分半', '3 分鐘']); }
 // 勵志一天換一支，讀過的不再出現，全部讀完就從頭輪
 { const m = [1, 2, 3].map(id => ({ id })), s = {}; A.notEqual(F.daily(m, x => s[x.id], T).id, F.daily(m, x => s[x.id], next).id); s[1] = s[2] = 1; A.equal(F.daily(m, x => s[x.id], T).id, 3); s[3] = 1; A.ok(F.daily(m, x => s[x.id], T)); A.equal(F.daily([], () => 0, T), null); }
 // 新概念：最近日報有提到的先；學過就換下一個
