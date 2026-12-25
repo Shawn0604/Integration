@@ -23,11 +23,15 @@ A.ok(!F.options(E.eng[0], [E.eng[0], Object.assign({}, E.eng[1], { t: 108 }), E.
 { const s = { card: { [F.vkey(T)]: F.heard(2, 3, T), [F.vkey('2026-12-22')]: F.heard(3, 3, '2026-12-22'), [F.vkey('2026-12-10')]: F.heard(0, 3, '2026-12-10') } }; A.match(s.card.v20261224, /^\d\.\d{5}\.\d{5}$/); const e = F.ear(s, T); A.deepEqual([e.now.n, e.now.all, e.n, e.all, e.days], [2, 3, 5, 6, 3]); A.equal(F.ear(s, next).now, null); A.equal(F.quiz(E, s, next).done, 0); A.equal(F.ear({}, T).all, 0); }
 // 漸進：連 5 天八成以上才加長，今天答完不會馬上變；太難退一級；改成 1 分鐘以前的不算
 { const D = i => F.dayStr(F.dayNo('2026-12-26') + i), mk = a => ({ card: Object.fromEntries(a.map(([n, m], i) => [F.vkey(D(i)), F.heard(n, m, D(i))])) }), g = [3, 3], b = [1, 3];
-  A.equal(F.level({}, D(0)).len, 60); A.equal(F.level(mk([g, g, g, g]), D(4)).len, 60); A.equal(F.level(mk([g, g, g, g]), D(4)).left, 1); A.equal(F.level(mk([g, g, g, g, g]), D(4)).len, 60);
-  let v = F.level(mk([g, g, g, g, g]), D(5)); A.deepEqual([v.len, v.dir, v.next, v.left], [90, 1, 120, 5]); A.equal(F.level(mk([b, b, g, g, g, g, g]), D(7)).len, 90); A.equal(F.level(mk([b, g, b, g, g]), D(5)).len, 60);
-  v = F.level(mk([g, g, g, g, g, [1, 4], [1, 4], [2, 4]]), D(8)); A.deepEqual([v.len, v.dir], [60, -1]); A.equal(F.level(mk(Array(40).fill(g)), D(40)).len, 180); A.equal(F.level(mk(Array(40).fill(g)), D(40)).next, 0);
+  A.equal(F.level({}, D(0)).len, 60); const P = [g, g, g], up = a => mk(P.concat(a));  // 先過 3 天簡單題
+  A.deepEqual([F.level({}, D(0)).easy, F.level({}, D(0)).left], [true, 3]); A.ok(F.level(mk([g, g]), D(2)).easy); A.ok(F.level(mk(P), D(2)).easy); let v = F.level(mk(P), D(3)); A.deepEqual([v.easy, v.l, v.len, v.dir, v.left], [false, 1, 60, 1, 5]); A.ok(F.level(mk([b, g, b, g]), D(4)).easy);
+  v = F.level(up([b, b, b]), D(6)); A.deepEqual([v.easy, v.dir], [true, -1]);
+  A.equal(F.level(up([g, g, g, g]), D(7)).len, 60); A.equal(F.level(up([g, g, g, g]), D(7)).left, 1); A.equal(F.level(up([g, g, g, g, g]), D(7)).len, 60);
+  v = F.level(up([g, g, g, g, g]), D(8)); A.deepEqual([v.len, v.dir, v.next, v.left], [90, 1, 120, 5]); A.equal(F.level(up([b, b, g, g, g, g, g]), D(10)).len, 90); A.equal(F.level(up([b, g, b, g, g]), D(8)).len, 60);
+  v = F.level(up([g, g, g, g, g, [1, 4], [1, 4], [2, 4]]), D(11)); A.deepEqual([v.len, v.dir, v.easy], [60, -1, false]); A.equal(F.level(mk(Array(40).fill(g)), D(40)).len, 180); A.equal(F.level(mk(Array(40).fill(g)), D(40)).next, 0);
   A.equal(F.level({ card: { v20261224: F.heard(3, 3, '2026-12-24') } }, D(0)).n, 0);
-  const o = { s: 10, e: [70, 100], q: [20, 40, 60, 90].map(t => ({ t })) }; A.deepEqual([F.cut(o, {}, D(0)).e, F.cut(o, {}, D(0)).q.length], [70, 3]); A.deepEqual([F.cut(o, mk([g, g, g, g, g]), D(5)).e, F.cut(o, mk(Array(20).fill(g)), D(20)).q.length], [100, 4]);
+  const o = { s: 10, e: [70, 100], q: [20, 40, 60, 90].map(t => ({ t })) }; A.deepEqual([F.cut(o, {}, D(0)).e, F.cut(o, {}, D(0)).q.length], [70, 3]); A.deepEqual([F.cut(o, up([g, g, g, g, g]), D(8)).e, F.cut(o, mk(Array(20).fill(g)), D(20)).q.length], [100, 4]);
+  const oz = Object.assign({ z: [{ t: 11 }, { t: 12 }] }, o); A.deepEqual([F.cut(oz, {}, D(0)).easy, F.cut(oz, {}, D(0)).q.length, F.cut(oz, {}, D(0)).e], [true, 2, 70]); A.deepEqual([F.cut(oz, mk(P), D(3)).easy, F.cut(oz, mk(P), D(3)).q.length, F.cut(oz, mk(P), D(3)).e], [false, 3, 70]); A.equal(F.cut(o, {}, D(0)).easy, false);
   A.deepEqual([48, 62, 87, 119, 135, 177].map(F.mins), ['1 分鐘', '1 分鐘', '1 分半', '2 分鐘', '2 分半', '3 分鐘']); }
 // 勵志一天換一支，讀過的不再出現，全部讀完就從頭輪
 { const m = [1, 2, 3].map(id => ({ id })), s = {}; A.notEqual(F.daily(m, x => s[x.id], T).id, F.daily(m, x => s[x.id], next).id); s[1] = s[2] = 1; A.equal(F.daily(m, x => s[x.id], T).id, 3); s[3] = 1; A.ok(F.daily(m, x => s[x.id], T)); A.equal(F.daily([], () => 0, T), null); }
