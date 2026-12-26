@@ -1,6 +1,6 @@
 # Integration
 
-Shawn 的總部 App，說明看 README.md
+Shawn 的後台 App，說明看 README.md
 
 - 回覆、介面文字一律繁體中文（台灣用語），介面文字不要句號
 - 改 `boss/index.html` 後先 `python tools/dev.py` 預覽（http://localhost:8780/admin/ ，六格都看得到），手機 375 和寬視窗 700、900、1000、1366、1910（Shawn 的螢幕），淺色深色都要看（只有這兩種，預設淺色，沒有「自動」）
@@ -12,7 +12,7 @@ Shawn 的總部 App，說明看 README.md
 - 〈勵志影片〉：標題是結論，下面只放照著能做的步驟、數字、真的例子，有幾句用幾句，不是硬性一句（12-25 Shawn：「如果真的很多重點當然可以很多話 但重點是不能是廢話」）；流水帳、「先努力」這種誰都會說的不放，講不出結論的整支不放，寧可少。寫在 `tools/douyin/one.txt`（`編號後 6 碼|結論|句子|…`，不要句號），內容要在 `points.txt` 的筆記找得到，不要猜；改完跑 `python tools/douyin/build.py` 產生 `boss/motivation.json`；頁面一次一張大字卡（12-25 Shawn：「一次一大堆 誰會認真看 改成一個字卡一個字卡吧 你要去理解user」），先今天那張，再沒看過的，手機左右滑、電腦按方向鍵，不要攤成清單，也不顯示第幾張、還剩幾張，不是作業
 - 手機版（≤640px）是 `page*` 函式，字級、圓角 12、底色和早上五分鐘的手機版同一套，不要被桌機版的改動影響
 - 完成直接推 main，`sync.yml` 會同步到 podcast-collection 部署（Actions 壞了就手動 `python tools/sync.py`）；repo 是公開的，不要放密碼、金鑰或私人資料；推完到 podcast-collection 的 Actions 看 `deploy site` 成功才算上線
-- 〈總部〉〈早上五分鐘〉〈供應鏈分析〉是同一個後台：頂條在 podcast-collection 的 `site/admin/bar.css`、`bar.js`，另外兩格在 `site/admin/index.html`；顏色、字重、卡片三邊要一致，改一邊要看另一邊；求職紀錄只給擁有者看
+- 〈總覽〉〈早上五分鐘〉〈供應鏈分析〉是同一個後台：頂條在 podcast-collection 的 `site/admin/bar.css`、`bar.js`，另外兩格在 `site/admin/index.html`；顏色、字重、卡片三邊要一致，改一邊要看另一邊；求職紀錄只給擁有者看
 - 後台 API 在 podcast-collection 的 `functions/admin/api/[[path]].js`，要新資料就去那邊加
 - 〈求職進度〉看的是有沒有回覆，不催投遞數（12-24）：分類、天數、每週一個建議都在 `boss/job.js` 即時算，改完跑 `node tools/test_job.js`；沒有資料能證明的話不要寫進建議；示意資料的公司一律用假的（repo 公開）；`boss/job.js` 助手也在用（podcast-collection 的 `lib/admin_assistant.mjs`），不要改名或搬走；一週只投一天（12-24 Shawn 決定，電腦不好，其他本機排程都停用）：週六 15:00（墨爾本）由他電腦的 Claude 排程 `seek-auto-apply` 投 SEEK 和 LinkedIn，晚開機會補投，`auto-job-apply` 已停用不要再打開；行事曆〈投履歷日：打開筆電和 Claude〉週六 10:00、14:30、14:45 提醒，改時間要連排程、行事曆、`boss/job.js` 的 `weekly` 一起改；從週六起一封都沒投，首頁到週一都會提醒；超過 30 天、或沒寫公司超過 14 天的自動收起，不用他按
 - 重心是**英文聽力**（12-24 Shawn：「目前我是最需要提升英文能力」「如果要選項 應該是英文才對」）：要他作答的只有英文，日報、供應鏈、勵志都是每天自動整理好給他看，不要出題考他；首頁最上面是今天的英文，早上的後台報告裡排在要處理的事後面、數字前面
@@ -25,5 +25,5 @@ Shawn 的總部 App，說明看 README.md
 - 〈今日重點〉（#go）：一次一張字卡，大約 5 張滑完（12-25 Shawn：「改成字卡 供應鏈、日報、勵志、新概念各一張，大約 5 張滑完」），不要再攤成一整頁；按下一張就算看過，勵志和新概念明天才換；滑動和方向鍵跟〈勵志〉共用（`swipe`）。內容是每天自動整理好的供應鏈（小標來自 podcast-collection 的 `notes/watch`）、日報、勵志（`daily`，沒讀過的一天換一支）、一個新概念、寫一句，看就好。頁面和早上的後台報告共用 `boss/learn.js`，不要改名或搬走；資料 `learn.json` 由 `learn.yml` 放在 `data` 分支，只能放已經公開的內容；改完跑 `node tools/test_learn.js`；本機預覽先跑 `python tools/learn.py .sync/podcast-collection .sync/learn.json`
 - **每天早上的後台報告**（12-26 Shawn：「依據我的喜好來做 因為如果我不想看 再多的資訊我也不會看」；改版前 1,500 字的早晨信兩封都沒打開）：podcast-collection 的 `tool/boss_mail.mjs`、`boss_mail.yml`，墨爾本 06:30 只寄給 Shawn，半夜起每小時叫一次、太早就等，因為 GitHub 半夜的排程常晚 4 小時以上。大約 500 字，最多 5 塊，要加一塊就先拿掉一塊：昨天的結果一句、要處理的（沒有就不出現）、今天的英文、觀看從哪幾支來、一件值得知道的事（只放新的）、76 人昨天的比賽（有打才出現，資料是 ESPN 免費的）；日報（他自己有訂）、勵志、人物和觀念不要加回來；主旨先講真的數字，再放一個他會想點的；觀看用 `rules.js`，不要自己加總；改完跑 `node tool/test_boss_mail.mjs`
 - 自己按過的選擇（勵志讀過、求職放掉、追過了）在 `boss/state.js`：先記在這台裝置再送到 `/admin/api/boss`，存在求職試算表的 Apps Script（只存編號；自己寫的一句話 `note` 例外，存在同一份試算表的〈筆記〉分頁），手機電腦同步；瀏覽器會存舊檔 4 小時，所以上線時 `tools/stamp.py` 自動替小檔加版本號，新增小檔要加進去；要加新的種類，Apps Script、`boss.js`、`state.js` 三邊都要加
-- 最上面六格（12-25 Shawn：「求職 聽力 跟勵志 應該要跟早上五分鐘 供應鏈分析一樣有分頁」）：總部、早上五分鐘、供應鏈分析、求職、聽力、勵志；`boss/index.html` 管總部、求職、聽力、勵志四格，每格的左邊選單在 `SECT`（求職：總覽、等回覆、投遞紀錄；聽力：今天這支、複習、更多可以聽的；勵志：全部加五類；總部：首頁、今日重點、今日排程），網址是 `#格/頁`；加頁面要同時加進 podcast-collection 的 `site/admin/find.js` 的 `PAGES`（`tool/test_admin_find.js` 會擋）；總部、求職、聽力、勵志只有擁有者看得到；手機沒有下面那排了，六格在頂條第二排，同一格的頁面在上面的小按鈕；搜尋在頂條，不要在這裡另外做一個
+- 最上面六格（12-25 Shawn：「求職 聽力 跟勵志 應該要跟早上五分鐘 供應鏈分析一樣有分頁」）：總覽、早上五分鐘、供應鏈分析、求職、聽力、勵志；`boss/index.html` 管總覽、求職、聽力、勵志四格，每格的左邊選單在 `SECT`（求職：進度、等回覆、投遞紀錄；聽力：今天這支、複習、更多可以聽的；勵志：全部加五類；總覽：首頁、今日重點、今日排程），網址是 `#格/頁`；加頁面要同時加進 podcast-collection 的 `site/admin/find.js` 的 `PAGES`（`tool/test_admin_find.js` 會擋）；總覽、求職、聽力、勵志只有擁有者看得到；手機沒有下面那排了，六格在頂條第二排，同一格的頁面在上面的小按鈕；搜尋在頂條，不要在這裡另外做一個
 - 會改資料的按鈕（12-25 Shawn：「會改資料的按鈕都用同一種確認，按錯都能復原」）：一律用 podcast-collection 的 `site/admin/sure.js`，不要用 `confirm()` 或自己畫視窗。會送出去、影響別人的用 `FMSure.go`（確認，倒數 8 秒可復原，時間到才送）；只改自己看的用 `FMSure.did`（直接做，8 秒內可復原）
