@@ -19,11 +19,11 @@ def main():
     msg = git('log', '-1', '--format=%s', cwd=ROOT).stdout.strip()
     git('add', '-A', 'site/admin/boss')
     if git('diff', '--cached', '--quiet', check=False).returncode == 0:
-        print('統整 App：podcast-collection 已經是最新，不用同步'); return
-    git('-c', 'core.hooksPath=/dev/null', 'commit', '-q', '-m', '統整 App：同步自 Integration ' + sha, '-m', msg)
+        print('總部 App：podcast-collection 已經是最新，不用同步'); return
+    git('-c', 'core.hooksPath=/dev/null', 'commit', '-q', '-m', '總部 App：同步自 Integration ' + sha, '-m', msg)
     for _ in range(3):
         if git('-c', 'core.hooksPath=/dev/null', 'push', '-q', 'origin', 'HEAD:main', check=False).returncode == 0:
-            print('統整 App：已同步到 podcast-collection，部署約 3 分鐘'); return
+            print('總部 App：已同步到 podcast-collection，部署約 3 分鐘'); return
         git('pull', '-q', '--rebase', 'origin', 'main')
-    sys.exit('統整 App：同步推不上 podcast-collection')
+    sys.exit('總部 App：同步推不上 podcast-collection')
 main()

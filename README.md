@@ -1,8 +1,8 @@
 # Integration
 
-Shawn 的統整 App（手機加到主畫面叫「統整」）：一機在手看所有專案
+Shawn 的總部 App（手機加到主畫面叫「總部」）：一機在手看所有專案
 
-2026-12-23 起和早上五分鐘、供應鏈分析合併成同一個後台，最上面切換〈統整〉〈早上五分鐘〉〈供應鏈分析〉〈求職〉〈聽力〉〈勵志〉（後三格 2026-12-25 從〈統整〉的選單搬上來），這個 repo 放〈統整〉〈求職〉〈聽力〉〈勵志〉四格
+2026-12-23 起和早上五分鐘、供應鏈分析合併成同一個後台，最上面切換〈總部〉〈早上五分鐘〉〈供應鏈分析〉〈求職〉〈聽力〉〈勵志〉（後三格 2026-12-25 從〈總部〉的選單搬上來），這個 repo 放〈總部〉〈求職〉〈聽力〉〈勵志〉四格
 
 - 網址：https://fiveminute.today/admin/boss/
 - 登入：Cloudflare Access，只有 Shawn 進得來，跟早上五分鐘後台同一套
@@ -31,7 +31,7 @@ Shawn 的統整 App（手機加到主畫面叫「統整」）：一機在手看�
 | 項目 | 決定 | 試過、不要的 |
 |---|---|---|
 | 後台 | 只有一個，最上面切換六格，共用 podcast-collection 的 `site/admin/bar.css`、`bar.js` | 兩個後台各看各的 |
-| 名稱 | 統整，網址維持 `/admin/boss/`，打開 `/admin/` 會回到上次看的那一格 | 老闆 App |
+| 名稱 | 總部，網址維持 `/admin/boss/`，打開 `/admin/` 會回到上次看的那一格 | 老闆 App、統整（2026-12-26：「我覺得名字叫統整好爛」） |
 | 主題色 | 和早上五分鐘同一個深綠 `#0F3D2E`，紅色只給失敗和要處理的事 | 藍紫漸層、全灰、純紅 |
 | 載入 | 先畫上次的資料，新的在背景讀好再換上；讀到的完整資料交給頂條的 `FMBar.keep` 存一份，三格共用（不存讀者 Email、名字） | 每次切換都等 5 秒以上 |
 | 助手 | 右下角一隻招財貓（白色圓框），按了開對話，三格共用，免費的 Gemini；會改東西的要按確認才做；程式在 podcast-collection 的 `bar.js`、`lib/admin_assistant.mjs` | |
@@ -53,7 +53,7 @@ Shawn 的統整 App（手機加到主畫面叫「統整」）：一機在手看�
 
 | 路徑 | 內容 |
 |---|---|
-| `boss/` | 統整 App 本體：`index.html`（整個 App）、`motivation.json`（勵志精選） |
+| `boss/` | 總部 App 本體：`index.html`（整個 App）、`motivation.json`（勵志精選） |
 | `tools/dev.py` | 本機預覽整個後台：`python tools/dev.py` 後打開 http://localhost:8780/admin/ ，用示意資料 |
 | `tools/douyin/` | 勵志精選怎麼來的：`picks.tsv`（挑選和說明）、`ids.txt`（抖音影片編號）、`points.txt`（每支影片的筆記，不出現在 App）、`one.txt`（篩過、App 上看到的）、`build.py`（合成 `boss/motivation.json`）|
 | `tools/icon/` | 圖示原稿 |
@@ -62,7 +62,7 @@ Shawn 的統整 App（手機加到主畫面叫「統整」）：一機在手看�
 
 ## 怎麼上線
 
-統整 App 要跟早上五分鐘同一個網址，才能直接讀後台 API（`/admin/api/*`）又不用多一套登入，所以：
+總部 App 要跟早上五分鐘同一個網址，才能直接讀後台 API（`/admin/api/*`）又不用多一套登入，所以：
 
 1. 在這裡改 `boss/`，推上 main
 2. `sync.yml` 把檔案複製到 podcast-collection 的 `site/admin/boss/` 並推上去（用 secret `PC_DEPLOY_KEY`，podcast-collection 的寫入 deploy key）

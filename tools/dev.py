@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """本機預覽整個後台：python tools/dev.py → http://localhost:8780/admin/
-〈統整〉（/admin/boss/）從這個 repo 的 boss/ 讀，在電腦上會自動用示意資料；
+〈總部〉（/admin/boss/）從這個 repo 的 boss/ 讀，在電腦上會自動用示意資料；
 早上五分鐘、供應鏈分析（/admin/）和共用的頂條（bar.css、bar.js）在 podcast-collection：
 有 .sync/podcast-collection（tools/sync.py 會抓）就讀那份，API 用它的測試假資料；沒有就只從 GitHub 抓共用的檔案"""
 import datetime, http.server, json, os, re, urllib.request
