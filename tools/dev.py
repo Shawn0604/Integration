@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """本機預覽整個後台：python tools/dev.py → http://localhost:8780/admin/
 〈總覽〉（/admin/boss/）從這個 repo 的 boss/ 讀，在電腦上會自動用示意資料；
-早上五分鐘、供應鏈分析（/admin/）和共用的頂條（bar.css、bar.js）在 podcast-collection：
+早上五分鐘、早晨日報（/admin/）和共用的頂條（bar.css、bar.js）在 podcast-collection：
 有 .sync/podcast-collection（tools/sync.py 會抓）就讀那份，API 用它的測試假資料；沒有就只從 GitHub 抓共用的檔案"""
 import datetime, http.server, json, os, re, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -47,7 +47,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get('Content-Length') or 0)).decode('utf-8', 'ignore')
         if self.path == '/admin/api/assistant':  # 助手：電腦上預覽只回示意的答案
-            return self.send(json.dumps({'ok': True, 'text': '示意回答：今天的內容都發出去了\n・供應鏈分析還差 3 篇\n・求職還差 10 封，建議先做這個', 'used': ['今天的進度', '求職'], 'next': [q for q in ['下一支影片幾點發', '昨天的成績怎麼樣', '這週哪條線落後，先做哪個', '這週數據和上週比怎麼樣'] if q not in body][:3], 'go': [{'t': '今天的流程', 'u': '/admin/#today'}], 'buttons': [], 'claude': ''}, ensure_ascii=False).encode(), TYPE['.json'])
+            return self.send(json.dumps({'ok': True, 'text': '示意回答：今天的內容都發出去了\n・早晨日報還差 3 篇\n・求職還差 10 封，建議先做這個', 'used': ['今天的進度', '求職'], 'next': [q for q in ['下一支影片幾點發', '昨天的成績怎麼樣', '這週哪條線落後，先做哪個', '這週數據和上週比怎麼樣'] if q not in body][:3], 'go': [{'t': '今天的流程', 'u': '/admin/#today'}], 'buttons': [], 'claude': ''}, ensure_ascii=False).encode(), TYPE['.json'])
         self.send(b'{"ok":false,"msg":"preview"}', TYPE['.json'])
 
 port = int(os.environ.get('PORT', 8780))

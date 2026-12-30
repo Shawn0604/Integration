@@ -43,7 +43,7 @@ st.note.w1 = F.newNote('  用  在面試 ', '日報', T); A.equal(st.note.w1.x, 
 // 這週：12/24 是星期四
 const w = F.week({ day: { 20261221: 1, 20261224: 1, 20261220: 1 } }, T); A.equal(w.w[0].d, '2026-12-21'); A.equal(w.n, 2); A.ok(w.w[3].today && w.w[4].later); A.equal(F.week({ day: {} }, '2026-12-27').w[6].d, '2026-12-27');
 // 搜尋
-const g = (s, x) => F.find(s, L, mo, st, []).find(y => y.g === x); A.equal(g('cpi', '日報').l.length, 14); A.equal(g('gpu 算力', '供應鏈分析').l.length, 1); A.equal(g('燒現金', '供應鏈分析').l.length, 1); A.equal(g('面試', '你寫的').l.length, 1); A.equal(F.find('  ', L, mo, st).length, 0); A.equal(F.find('沒有這種字', L, mo, st).length, 0); A.equal(g('english 3', '日報').l.length >= 1, true);
+const g = (s, x) => F.find(s, L, mo, st, []).find(y => y.g === x); A.equal(g('cpi', '日報').l.length, 14); A.equal(g('gpu 算力', '早晨日報').l.length, 1); A.equal(g('燒現金', '早晨日報').l.length, 1); A.equal(g('面試', '你寫的').l.length, 1); A.equal(F.find('  ', L, mo, st).length, 0); A.equal(F.find('沒有這種字', L, mo, st).length, 0); A.equal(g('english 3', '日報').l.length >= 1, true);
 A.equal(F.quiz(null, {}, T).list.length, 0); A.equal(F.concept(null, {}, T), null);  // 資料讀不到也不會壞
 // 同步：卡片和一句話
 (async () => {
